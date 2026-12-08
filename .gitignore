@@ -1,0 +1,5 @@
+__pycache__/
+.vscode/
+.secret_key
+admin_password.txt
+*.tmp

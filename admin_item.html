@@ -1,0 +1,46 @@
+{% extends "admin_base.html" %}{% block title %}{{ 'New item' if is_new else 'Edit item' }} · Admin{% endblock %}
+{% block content %}
+<h1>{{ 'Add item · បន្ថែមមុខម្ហូប' if is_new else 'Edit item · កែប្រែ' }}</h1>
+<p class="sub">Fill in English, Khmer, or both. If one language is empty, the website shows the other one.</p>
+<form method="post" enctype="multipart/form-data" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <div class="two">
+    <div><label for="name_en">Name (English)</label><input id="name_en" type="text" name="name_en" maxlength="80" value="{{ item.name.en or '' }}"></div>
+    <div><label for="name_km">ឈ្មោះ (ខ្មែរ)</label><input id="name_km" type="text" name="name_km" maxlength="80" value="{{ item.name.km or '' }}"></div>
+  </div>
+  <div class="two">
+    <div><label for="desc_en">Description (English) <small>optional</small></label><textarea id="desc_en" name="desc_en" maxlength="200">{{ item.desc.en or '' }}</textarea></div>
+    <div><label for="desc_km">ការពិពណ៌នា (ខ្មែរ) <small>មិនចាំបាច់</small></label><textarea id="desc_km" name="desc_km" maxlength="200">{{ item.desc.km or '' }}</textarea></div>
+  </div>
+  <div class="two">
+    <div><label for="price">Price in US dollars · តម្លៃ</label><input id="price" type="number" step="0.01" min="0.01" name="price" value="{{ item.price }}" required></div>
+    <div><label for="category">Section · ផ្នែក</label>
+      <select id="category" name="category">
+        <option value="coffee" {{ 'selected' if group == 'coffee' }}>Coffee · កាហ្វេ</option>
+        <option value="snacks" {{ 'selected' if group == 'snacks' }}>Snacks · អាហារសម្រន់</option>
+      </select></div>
+  </div>
+  <label>Drink type <small>(shown as small tags; for coffee)</small></label>
+  <div class="checks">
+    {% for key, text in (('hot', 'Hot · ក្តៅ'), ('iced', 'Iced · ទឹកកក'), ('cold', 'Cold · ត្រជាក់')) %}
+    <label><input type="checkbox" name="temp" value="{{ key }}" {{ 'checked' if key|capitalize in item.temp }}>{{ text }}</label>
+    {% endfor %}
+  </div>
+  <label for="icon">Emoji for snacks without a photo <small>(optional, for example 🍩)</small></label>
+  <input id="icon" type="text" name="icon" maxlength="4" value="{{ item.icon or '' }}" style="width:90px">
+  <label>Photo · រូបថត <small>(.jpg, .png or .webp, under 1 MB works best)</small></label>
+  {% if photo %}<p><img class="thumb" style="width:110px;height:110px" src="{{ url_for('static', filename='images/' ~ photo) }}" alt=""></p>{% endif %}
+  <input type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+  <div class="checks"><label><input type="checkbox" name="soldout" {{ 'checked' if item.soldout }}>Sold out · អស់ពីស្តុក</label></div>
+  <p class="row" style="margin-top:20px">
+    <button type="submit">Save · រក្សាទុក</button>
+    <a class="btn sec" href="{{ url_for('admin_menu') }}">Cancel · បោះបង់</a>
+  </p>
+</form>
+{% if not is_new %}
+<form method="post" action="{{ url_for('admin_item_delete', item_id=item.id) }}" onsubmit="return confirm('Delete this item? This cannot be undone.')">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <button class="danger" type="submit">Delete this item · លុប</button>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{
+  "name": {
+    "en": "Sivkheang Café",
+    "km": ""
+  },
+  "tagline": {
+    "en": "Coffee by the cup, and a little something to eat.",
+    "km": "កាហ្វេមួយកែវៗ ជាមួយអាហារសម្រន់ឆ្ងាញ់ៗ"
+  },
+  "hours": {
+    "en": "Open every day, 7:00 am to 8:00 pm",
+    "km": "បើករាល់ថ្ងៃ ម៉ោង ៧:០០ ព្រឹក ដល់ ៨:០០ យប់"
+  },
+  "location": {
+    "en": "KampongCham",
+    "km": "កំពង់ចាម"
+  },
+  "phone": "08948191",
+  "map_query": "KampongCham, Cambodia",
+  "map_embed": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3904.0536909136295!2d105.2752002!3d11.901349899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310c118c45efee85%3A0x89ffc127bb48c67!2sNUT%20COFFEE!5e0!3m2!1sen!2skh!4v1796739791453!5m2!1sen!2skh\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
+  "telegram": "t.me/sivkheanghsk",
+  "facebook": "https://www.facebook.com/share/1A295Z3BSv/"
+}

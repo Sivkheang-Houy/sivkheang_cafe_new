@@ -1,0 +1,36 @@
+{% extends "admin_base.html" %}{% block title %}Shop info · Admin{% endblock %}
+{% block content %}
+<h1>Shop info · ព័ត៌មានហាង</h1>
+<p class="sub">These details appear on the website. Leave Telegram or Facebook empty to hide that button.</p>
+<form method="post" enctype="multipart/form-data" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  {% for key, en_label, km_label in (('name','Shop name','ឈ្មោះហាង'), ('tagline','Tagline (big sentence at the top)','ឃ្លាធំនៅខាងលើ'), ('hours','Opening hours','ម៉ោងបើក'), ('location','Location (words shown to customers)','ទីតាំង')) %}
+  <div class="two">
+    <div><label>{{ en_label }} (English)</label><input type="text" name="{{ key }}_en" maxlength="200" value="{{ s[key].en }}"></div>
+    <div><label>{{ km_label }} (ខ្មែរ)</label><input type="text" name="{{ key }}_km" maxlength="200" value="{{ s[key].km }}"></div>
+  </div>
+  {% endfor %}
+  <label for="phone">Phone · ទូរស័ព្ទ</label>
+  <input id="phone" type="text" name="phone" maxlength="40" value="{{ s.phone }}" style="max-width:260px">
+
+  <label for="telegram">Telegram <small>(a link like https://t.me/yourname, or just your username)</small></label>
+  <input id="telegram" type="text" name="telegram" maxlength="200" value="{{ s.telegram }}">
+  {% if not tg_ok %}<p class="hint" style="color:#9B2323">This Telegram value is not understood, so the button is hidden.</p>{% endif %}
+
+  <label for="facebook">Facebook page link <small>(for example https://facebook.com/yourpage)</small></label>
+  <input id="facebook" type="text" name="facebook" maxlength="300" value="{{ s.facebook }}">
+  {% if not fb_ok %}<p class="hint" style="color:#9B2323">This Facebook value is not understood, so the button is hidden.</p>{% endif %}
+
+  <label for="map_query">Map search words <small>(used to find your place on Google Maps)</small></label>
+  <input id="map_query" type="text" name="map_query" maxlength="200" value="{{ s.map_query }}">
+  <label for="map_embed">Exact map pin <small>(best result, optional)</small></label>
+  <textarea id="map_embed" name="map_embed" maxlength="1500">{{ s.map_embed }}</textarea>
+  <p class="hint">On Google Maps: find your café → Share → “Embed a map” → Copy HTML. Paste it above. If this is empty, the map uses the search words.</p>
+
+  <label>Logo · និមិត្តសញ្ញា <small>(.png with a transparent background looks best)</small></label>
+  {% if logo %}<p><img style="height:60px" src="{{ url_for('static', filename=logo) }}" alt="Current logo"></p>{% endif %}
+  <input type="file" name="logo" accept="image/jpeg,image/png,image/webp">
+
+  <p class="row" style="margin-top:22px"><button type="submit">Save · រក្សាទុក</button></p>
+</form>
+{% endblock %}

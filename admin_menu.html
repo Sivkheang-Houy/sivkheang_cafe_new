@@ -1,0 +1,29 @@
+{% extends "admin_base.html" %}{% block title %}Menu · Admin{% endblock %}
+{% block content %}
+<h1>Menu · ម៉ឺនុយ</h1>
+<p class="sub">Change prices or tick “Sold out” here, then press Save. Use Edit to change names, descriptions or photos.</p>
+<form method="post" action="{{ url_for('admin_quick') }}">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  {% for group, title in (('coffee', 'Coffee · កាហ្វេ'), ('snacks', 'Snacks · អាហារសម្រន់')) %}
+  <div class="card">
+    <h2 style="margin:0 0 8px;font-size:19px">{{ title }}</h2>
+    <table>
+      <tr><th style="width:64px"></th><th>Name</th><th>Price ($) · តម្លៃ</th><th class="c">Sold out · អស់</th><th></th></tr>
+      {% for it in rows[group] %}
+      <tr>
+        <td>{% if it.photo %}<img class="thumb" src="{{ url_for('static', filename='images/' ~ it.photo) }}" alt="">{% else %}<span class="thumb">{{ '☕' if group == 'coffee' else (it.icon or '🍰') }}</span>{% endif %}</td>
+        <td><b>{{ it.label }}</b>{% if it.name.km %}<br><span class="hint">{{ it.name.km }}</span>{% endif %}</td>
+        <td><input class="price" type="number" step="0.01" min="0.01" name="price_{{ it.id }}" value="{{ '%.2f'|format(it.price) }}"></td>
+        <td class="c"><input type="checkbox" name="sold_{{ it.id }}" {{ 'checked' if it.soldout }} style="width:20px;height:20px"></td>
+        <td><a class="btn sec" href="{{ url_for('admin_item', item_id=it.id) }}">Edit · កែ</a></td>
+      </tr>
+      {% else %}<tr><td colspan="5" class="hint">Nothing here yet.</td></tr>{% endfor %}
+    </table>
+  </div>
+  {% endfor %}
+  <div class="row">
+    <button type="submit">Save prices · រក្សាទុក</button>
+    <a class="btn sec" href="{{ url_for('admin_item') }}">+ Add item · បន្ថែមមុខម្ហូប</a>
+  </div>
+</form>
+{% endblock %}

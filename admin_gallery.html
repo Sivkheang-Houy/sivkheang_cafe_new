@@ -1,0 +1,24 @@
+{% extends "admin_base.html" %}{% block title %}Gallery · Admin{% endblock %}
+{% block content %}
+<h1>Gallery · រូបភាព</h1>
+<p class="sub">Photos of your café, drinks and customers. They appear in a grid on the website. The Gallery section is hidden while this is empty.</p>
+<form method="post" action="{{ url_for('admin_gallery_upload') }}" enctype="multipart/form-data" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label for="photos">Add photos · បន្ថែមរូបភាព <small>(you can pick several; .jpg, .png or .webp)</small></label>
+  <input id="photos" type="file" name="photos" multiple accept="image/jpeg,image/png,image/webp">
+  <p style="margin-top:14px"><button type="submit">Upload · ផ្ទុកឡើង</button></p>
+</form>
+{% if files %}
+<div class="gal-admin">
+  {% for f in files %}
+  <figure>
+    <img src="{{ url_for('static', filename='gallery/' ~ f) }}" alt="">
+    <form method="post" action="{{ url_for('admin_gallery_delete') }}" onsubmit="return confirm('Delete this photo?')">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="file" value="{{ f }}">
+      <button class="danger" type="submit">Delete · លុប</button>
+    </form>
+  </figure>
+  {% endfor %}
+</div>
+{% else %}<p class="hint">No photos yet.</p>{% endif %}
+{% endblock %}

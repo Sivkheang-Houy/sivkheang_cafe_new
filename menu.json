@@ -1,0 +1,406 @@
+{
+  "coffee": [
+    {
+      "id": "espresso",
+      "name": {
+        "en": "Espresso",
+        "km": "អេស្ព្រេសូ"
+      },
+      "desc": {
+        "en": "A short, strong shot with a golden crema.",
+        "km": "កាហ្វេអេស្ព្រេសូខ្លាំង មួយកែវតូច ជាមួយស្រទាប់ក្រេមពណ៌មាស។"
+      },
+      "price": 1.5,
+      "soldout": false,
+      "temp": [
+        "Hot"
+      ],
+      "layers": [
+        [
+          "#3A1F12",
+          3
+        ],
+        [
+          "#B57B47",
+          1
+        ],
+        [
+          "transparent",
+          6
+        ]
+      ]
+    },
+    {
+      "id": "americano",
+      "name": {
+        "en": "Americano",
+        "km": "អាមេរីកាណូ"
+      },
+      "desc": {
+        "en": "Espresso topped with hot water. Smooth and clean.",
+        "km": "អេស្ព្រេសូលាយជាមួយទឹកក្តៅ រសជាតិស្រាល និងស្អាត។"
+      },
+      "price": 2.0,
+      "soldout": false,
+      "temp": [
+        "Hot",
+        "Iced"
+      ],
+      "layers": [
+        [
+          "#2E1A10",
+          2
+        ],
+        [
+          "#6B4328",
+          6
+        ],
+        [
+          "#B57B47",
+          0.6
+        ],
+        [
+          "transparent",
+          1.4
+        ]
+      ]
+    },
+    {
+      "id": "cappuccino",
+      "name": {
+        "en": "Cappuccino",
+        "km": "កាពូជីណូ"
+      },
+      "desc": {
+        "en": "Equal parts espresso, steamed milk and thick foam.",
+        "km": "អេស្ព្រេសូ ទឹកដោះគោក្តៅ និងពពុះទឹកដោះគោក្រាស់ ក្នុងសមាមាត្រស្មើគ្នា។"
+      },
+      "price": 2.75,
+      "soldout": false,
+      "temp": [
+        "Hot"
+      ],
+      "layers": [
+        [
+          "#3A1F12",
+          2.5
+        ],
+        [
+          "#C79A6A",
+          3.5
+        ],
+        [
+          "#F5EBDD",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "latte",
+      "name": {
+        "en": "Latte",
+        "km": "ឡាតេ"
+      },
+      "desc": {
+        "en": "Espresso with plenty of steamed milk and a light foam.",
+        "km": "អេស្ព្រេសូជាមួយទឹកដោះគោក្តៅច្រើន និងពពុះស្រាលៗ។"
+      },
+      "price": 3.0,
+      "soldout": false,
+      "temp": [
+        "Hot",
+        "Iced"
+      ],
+      "layers": [
+        [
+          "#3A1F12",
+          2
+        ],
+        [
+          "#C9A27A",
+          6
+        ],
+        [
+          "#F5EBDD",
+          1.2
+        ]
+      ]
+    },
+    {
+      "id": "mocha",
+      "name": {
+        "en": "Mocha",
+        "km": "ម៉ូកា"
+      },
+      "desc": {
+        "en": "Espresso, chocolate and steamed milk, finished with whipped cream.",
+        "km": "អេស្ព្រេសូ សូកូឡា និងទឹកដោះគោក្តៅ ដាក់ក្រែមវ៉ីបនៅលើ។"
+      },
+      "price": 3.25,
+      "soldout": false,
+      "temp": [
+        "Hot",
+        "Iced"
+      ],
+      "layers": [
+        [
+          "#2A140B",
+          1.5
+        ],
+        [
+          "#3A1F12",
+          2
+        ],
+        [
+          "#A9744B",
+          4
+        ],
+        [
+          "#FBF3E8",
+          1.8
+        ]
+      ]
+    },
+    {
+      "id": "macchiato",
+      "name": {
+        "en": "Macchiato",
+        "km": "ម៉ាគីអាតូ"
+      },
+      "desc": {
+        "en": "A shot of espresso marked with a spoonful of milk foam.",
+        "km": "អេស្ព្រេសូមួយកែវ ដាក់ពពុះទឹកដោះគោមួយស្លាបព្រានៅលើ។"
+      },
+      "price": 2.75,
+      "soldout": false,
+      "temp": [
+        "Hot"
+      ],
+      "layers": [
+        [
+          "#3A1F12",
+          3
+        ],
+        [
+          "#B57B47",
+          0.8
+        ],
+        [
+          "#F5EBDD",
+          1
+        ],
+        [
+          "transparent",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "flat-white",
+      "name": {
+        "en": "Flat White",
+        "km": "ហ្វ្លាតវ៉ាយ"
+      },
+      "desc": {
+        "en": "Espresso with velvety milk. Stronger than a latte.",
+        "km": "អេស្ព្រេសូជាមួយទឹកដោះគោទន់រលោង ខ្លាំងជាងឡាតេ។"
+      },
+      "price": 3.0,
+      "soldout": false,
+      "temp": [
+        "Hot"
+      ],
+      "layers": [
+        [
+          "#3A1F12",
+          2.5
+        ],
+        [
+          "#C9A27A",
+          6
+        ],
+        [
+          "#F0DFC8",
+          0.5
+        ]
+      ]
+    },
+    {
+      "id": "cold-brew",
+      "name": {
+        "en": "Cold Brew",
+        "km": "កូលប្រ៊ូ"
+      },
+      "desc": {
+        "en": "Coffee steeped cold for 18 hours and served over ice.",
+        "km": "កាហ្វេត្រាំត្រជាក់រយៈពេល ១៨ ម៉ោង ហើយដាក់ទឹកកក។"
+      },
+      "price": 3.0,
+      "soldout": false,
+      "temp": [
+        "Iced"
+      ],
+      "layers": [
+        [
+          "#2A160C",
+          7
+        ],
+        [
+          "#4A2D1B",
+          1
+        ],
+        [
+          "#DCE9EA",
+          1.5
+        ]
+      ]
+    },
+    {
+      "id": "affogato",
+      "name": {
+        "en": "Affogato",
+        "km": "អាហ្វូហ្គាតូ"
+      },
+      "desc": {
+        "en": "A scoop of vanilla ice cream with a hot espresso shot poured over it.",
+        "km": "ការ៉េមវ៉ានីឡាមួយដុំ ចាក់អេស្ព្រេសូក្តៅពីលើ។"
+      },
+      "price": 3.5,
+      "soldout": false,
+      "temp": [
+        "Hot",
+        "Cold"
+      ],
+      "layers": [
+        [
+          "#3A1F12",
+          3
+        ],
+        [
+          "#F3E7C9",
+          3.5
+        ],
+        [
+          "transparent",
+          2.5
+        ]
+      ]
+    },
+    {
+      "id": "frappuccino",
+      "name": {
+        "en": "Frappuccino",
+        "km": "ហ្វ្រាប៉ូជីណូ"
+      },
+      "desc": {
+        "en": "Blended iced coffee with milk, topped with whipped cream.",
+        "km": "កាហ្វេទឹកកកកិនលាយជាមួយទឹកដោះគោ ដាក់ក្រែមវ៉ីបនៅលើ។"
+      },
+      "price": 3.75,
+      "soldout": false,
+      "temp": [
+        "Iced"
+      ],
+      "layers": [
+        [
+          "#8A5A36",
+          5
+        ],
+        [
+          "#D8B58F",
+          2.5
+        ],
+        [
+          "#FBF3E8",
+          2
+        ]
+      ]
+    }
+  ],
+  "snacks": [
+    {
+      "id": "croissant",
+      "name": {
+        "en": "Butter Croissant",
+        "km": "ក្រូសង់ប៊ឺ"
+      },
+      "desc": {
+        "en": "Flaky and golden, baked fresh each morning.",
+        "km": "ក្រូសង់ស្រទាប់ៗ ពណ៌មាស ដុតថ្មីរៀងរាល់ព្រឹក។"
+      },
+      "price": 2.0,
+      "soldout": false,
+      "icon": "🥐"
+    },
+    {
+      "id": "cookie",
+      "name": {
+        "en": "Chocolate Chip Cookie",
+        "km": "នំគុកឃីសូកូឡា"
+      },
+      "desc": {
+        "en": "Soft in the middle, crisp at the edges.",
+        "km": "ទន់នៅកណ្តាល ហើយស្រួយនៅគែម។"
+      },
+      "price": 1.5,
+      "soldout": false,
+      "icon": "🍪"
+    },
+    {
+      "id": "banana",
+      "name": {
+        "en": "Banana Bread",
+        "km": "នំប៉័ងចេក"
+      },
+      "desc": {
+        "en": "Moist slice with a hint of cinnamon.",
+        "km": "នំប៉័ងចេកទន់ និងសើមល្អ។"
+      },
+      "price": 2.25,
+      "soldout": false,
+      "icon": "🍞"
+    },
+    {
+      "id": "brownie",
+      "name": {
+        "en": "Chocolate Brownie",
+        "km": "នំប្រោនីសូកូឡា"
+      },
+      "desc": {
+        "en": "Dense and fudgy, made with dark chocolate.",
+        "km": "នំប្រោនីសូកូឡាខ្មៅ ក្រាស់ និងទន់។"
+      },
+      "price": 2.5,
+      "soldout": false,
+      "icon": "🍫"
+    },
+    {
+      "id": "cheesecake",
+      "name": {
+        "en": "Cheesecake Slice",
+        "km": "នំឈីសខេក"
+      },
+      "desc": {
+        "en": "Creamy New York style on a biscuit base.",
+        "km": "នំឈីសខេកក្រែមក្រាស់ ស្ទីលញូវយ៉ក លើមូលនំប៊ីស្គីត។"
+      },
+      "price": 3.5,
+      "soldout": false,
+      "icon": "🍰"
+    },
+    {
+      "id": "toastie",
+      "name": {
+        "en": "Ham & Cheese Toastie",
+        "km": "សាំងវិចហាំ និងឈីស"
+      },
+      "desc": {
+        "en": "Toasted sandwich with ham and melted cheddar.",
+        "km": "សាំងវិចអាំងក្តៅ ដាក់ហាំ និងឈីសរលាយ។"
+      },
+      "price": 3.75,
+      "soldout": false,
+      "icon": "🥪"
+    }
+  ]
+}
